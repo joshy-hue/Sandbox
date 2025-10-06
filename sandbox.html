@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sandbox - LlamaShear Pro</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Sandbox: LlamaShear Pro</h1>
+    <p style="margin:6px 0 18px 0;">A safe page for experimenting (mock checkout only).</p>
+  </header>
+
+  <div class="container">
+    <div class="product-section">
+      <div class="product-image" aria-hidden="true">
+        <!-- real product asset in assets/ -->
+        <img src="assets/llamashear.svg" alt="LlamaShear Pro vector illustration" style="max-width:95%; height:auto;" />
+      </div>
+
+      <div class="features">
+        <h2>Try the sandbox product</h2>
+        <ul>
+          <li>Ergonomic design</li>
+          <li>Precision stainless blades</li>
+          <li>Reduces hand fatigue</li>
+        </ul>
+      </div>
+
+      <h2>Price: $299.99</h2>
+      <button class="sandbox-button" id="open-checkout">Open Sandbox Checkout</button>
+
+      <div class="meta">This page is purely local: no payment processing is implemented here.</div>
+    </div>
+  </div>
+
+  <div class="sandbox-modal" id="modal">
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Mock Checkout</h3>
+      <p>Enter dummy card details. This is a client-side demo only (no Stripe calls).</p>
+      <div class="form-row">
+        <label for="name">Name</label>
+        <input id="name" placeholder="Jane Llama" />
+      </div>
+      <div class="form-row">
+        <label for="card">Card</label>
+        <input id="card" placeholder="4242 4242 4242 4242" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+        <button class="sandbox-button" id="pay">Pay $299.99</button>
+        <button class="sandbox-button" id="close" style="background:#888">Close</button>
+      </div>
+      <div id="result" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <script>
+    // Minimal client-side sandbox: no network calls, just UX for testing.
+    const modal = document.getElementById('modal');
+    const open = document.getElementById('open-checkout');
+    const close = document.getElementById('close');
+    const pay = document.getElementById('pay');
+    const result = document.getElementById('result');
+
+    open.addEventListener('click', () => { modal.style.display='flex'; result.textContent=''; });
+    close.addEventListener('click', () => { modal.style.display='none'; });
+    pay.addEventListener('click', () => {
+      // Simulate a short processing delay then show success
+      pay.disabled = true; pay.textContent = 'Processing...';
+      setTimeout(() => {
+        pay.disabled = false; pay.textContent = 'Pay $299.99';
+        result.innerHTML = '<div class="success">Payment simulated: success (no money moved)</div>';
+      }, 900);
+    });
+  </script>
+
+  <!-- Notes for contributors: to add Stripe integration, create a secure server-side endpoint and do not commit secret keys. -->
+</body>
+</html>
